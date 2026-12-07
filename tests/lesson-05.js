@@ -44,7 +44,12 @@ async function main() {
     const result = spawnSync(
       'npm',
       ['test', '--', '--testPathPatterns=isValidPost', '--passWithNoTests'],
-      { cwd: PROJECT_ROOT, encoding: 'utf8' },
+      {
+        cwd: PROJECT_ROOT,
+        encoding: 'utf8',
+        // On Windows npm is npm.cmd, which can only be run through a shell
+        shell: process.platform === 'win32',
+      },
     );
     testError = result.status !== 0;
   }
